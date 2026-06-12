@@ -1,0 +1,19 @@
+# Virtual Environment
+backend/venv/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Environment Variables
+.env
+
+# SQLite (if someone runs locally)
+db.sqlite3
+backend/db.sqlite3
+
+# Django
+*.log
+
+# VS Code
+.vscode/

@@ -1,0 +1,21 @@
+FROM python:3.12-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1
+ENV PYTHONUNBUFFERED=1
+
+# Create vscode user (default user is root)
+RUN useradd -m -s /bin/bash vscode
+
+WORKDIR /app
+
+COPY requirements.txt .
+
+RUN pip install --upgrade pip
+RUN pip install -r requirements.txt
+
+COPY . .
+
+# Switch to vscode user
+USER vscode
+
+CMD ["python", "backend/manage.py", "runserver", "0.0.0.0:8000"]
